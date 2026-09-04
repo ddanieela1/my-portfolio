@@ -49,16 +49,13 @@ export default function Banner() {
       className="relative bg-[var(--bg)] pt-32 md:pt-40 pb-16 px-6 md:px-10 overflow-hidden"
     >
       <div className="max-w-[1600px] mx-auto">
-        {/* status line */}
         <div className="hero-reveal flex items-center justify-between gap-2 font-mono text-xs md:text-sm tracking-[0.2em] uppercase text-[var(--text)] mb-6 md:mb-10">
           <span className="flex items-center gap-2">
             <span className="status-dot inline-block w-2 h-2 rounded-full bg-emerald-500" />
             Available for work
           </span>
-          <span className="hidden lg:inline tracking-[0.35em]">Open to remote work</span>
         </div>
 
-        {/* Headline + portrait, side by side, no overlap */}
         <div className="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-16">
           <h1
             className="
@@ -84,6 +81,8 @@ export default function Banner() {
           <div
             className="
               hero-image
+              blob-hover
+              group
               shrink-0
               w-full
               max-w-[220px]
@@ -93,20 +92,18 @@ export default function Banner() {
               aspect-[3/4]
               mx-auto
               lg:mx-0
-              bg-neutral-300
-              grayscale
-              shadow-[0_20px_60px_rgba(0,0,0,0.15)]
               overflow-hidden
-              relative
+              shadow-[0_20px_60px_rgba(0,0,0,0.15)]
             "
           >
-            <div className="absolute inset-0 flex items-center justify-center text-neutral-500 font-mono text-xs uppercase tracking-widest">
-              Photo
-            </div>
+            <img
+              src="/IMG_9296.PNG"
+              alt="Daniela Villanueva"
+              className="h-full w-full object-cover grayscale-0 transition-[filter] duration-500 group-hover:grayscale"
+            />
           </div>
         </div>
 
-        {/* specialties + intro */}
         <div className="hero-reveal grid gap-8 md:grid-cols-[1fr_2fr] mt-14 md:mt-20 pt-8 border-t border-[var(--border)]">
           <ul className="font-mono text-sm md:text-base font-medium text-[var(--text-h)] space-y-1">
             <li>/ Frontend Development</li>
