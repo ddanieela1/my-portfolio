@@ -1,60 +1,144 @@
-export const Banner = () => {
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+
+export default function Banner() {
+  const heroRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-line", {
+        y: 90,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.12,
+        ease: "power4.out",
+      });
+
+      gsap.from(".hero-image", {
+        clipPath: "inset(100% 0% 0% 0%)",
+        duration: 1.1,
+        delay: 0.35,
+        ease: "power4.out",
+      });
+
+      gsap.from(".hero-reveal", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        delay: 0.9,
+        stagger: 0.08,
+        ease: "power3.out",
+      });
+
+      gsap.to(".status-dot", {
+        opacity: 0.25,
+        duration: 0.9,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-     <section className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
-   
-      {/* Background Glow Effects */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl" />
-
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-3xl" />
-
-      {/* Glossy Reflection */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-transparent" />
-
-      {/* Radial Light Behind Image */}
-      <div
-        className="absolute inset-0 opacity-40"
-        style={{
-          background:
-            "radial-gradient(circle at 80% 60%, rgba(99,102,241,.5), transparent 35%)",
-        }}
-      />
-
-   <div className="absolute left-1/4 top-1/2 -translate-y-1/2">
-  <div className="flex gap-4">
-    <button className="px-6 py-3 bg-white text-slate-900 font-semibold rounded-lg hover:scale-105 transition">
-      View Projects
-    </button>
-
-    <button className="px-6 py-3 border border-white text-white font-semibold rounded-lg hover:bg-white hover:text-slate-900 transition">
-      Contact Me
-    </button>
-  </div>
-</div>
-      <div className="max-w-7xl mx-auto h-screen flex justify-end items-end px-8">
-
-        <div className="flex flex-col items-center">
-
-   {/* Image */}
-          <img
-            src="/images/daniela.png"
-            alt="Daniela Villanueva"
-            className="w-80 h-auto object-cover"
-          />
-          {/* Text */}
-          <div className="flex flex-col gap-0 mb-2">
-            <h5 className="m-0 text-lg font-medium text-gray-300 leading-none">
-              Software Engineer
-            </h5>
-
-            <h1 className="m-0 text-5xl font-bold text-white leading-none">
-              Daniela Villanueva
-            </h1>
-          </div>
-
-       
+    <section
+      id="home"
+      ref={heroRef}
+      className="relative bg-[var(--bg)] pt-32 md:pt-40 pb-16 px-6 md:px-10 overflow-hidden"
+    >
+      <div className="max-w-[1600px] mx-auto">
+        {/* status line */}
+        <div className="hero-reveal flex items-center justify-between gap-2 font-mono text-xs md:text-sm tracking-[0.2em] uppercase text-[var(--text)] mb-6 md:mb-10">
+          <span className="flex items-center gap-2">
+            <span className="status-dot inline-block w-2 h-2 rounded-full bg-emerald-500" />
+            Available for work
+          </span>
+          <span className="hidden lg:inline tracking-[0.35em]">Open to remote work</span>
         </div>
 
+        {/* Headline + portrait, side by side, no overlap */}
+        <div className="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-16">
+          <h1
+            className="
+              hero-heading
+              flex-1
+              min-w-0
+              uppercase
+              font-black
+              text-[var(--text-h)]
+              leading-[0.85]
+              tracking-tight
+              text-5xl
+              sm:text-6xl
+              md:text-7xl
+              lg:text-8xl
+              xl:text-9xl
+            "
+          >
+            <span className="block hero-line">Software</span>
+            <span className="block hero-line">Engineer</span>
+          </h1>
+
+          <div
+            className="
+              hero-image
+              shrink-0
+              w-full
+              max-w-[220px]
+              sm:max-w-[260px]
+              lg:w-64
+              xl:w-72
+              aspect-[3/4]
+              mx-auto
+              lg:mx-0
+              bg-neutral-300
+              grayscale
+              shadow-[0_20px_60px_rgba(0,0,0,0.15)]
+              overflow-hidden
+              relative
+            "
+          >
+            <div className="absolute inset-0 flex items-center justify-center text-neutral-500 font-mono text-xs uppercase tracking-widest">
+              Photo
+            </div>
+          </div>
+        </div>
+
+        {/* specialties + intro */}
+        <div className="hero-reveal grid gap-8 md:grid-cols-[1fr_2fr] mt-14 md:mt-20 pt-8 border-t border-[var(--border)]">
+          <ul className="font-mono text-sm md:text-base font-medium text-[var(--text-h)] space-y-1">
+            <li>/ Frontend Development</li>
+            <li>/ UI &amp; UX Design</li>
+            <li>/ Backend &amp; Cloud</li>
+          </ul>
+
+          <div>
+            <p className="text-lg md:text-xl leading-relaxed text-[var(--text)] max-w-2xl">
+              I'm a software engineer who designs and builds fast, accessible
+              products — turning ideas into interfaces people actually enjoy
+              using, end to end, from React front ends to Node and cloud
+              back ends.
+            </p>
+
+            <div className="flex flex-wrap gap-8 mt-8 font-mono text-sm uppercase tracking-wide">
+              <a
+                href="#projects"
+                className="border-b-2 border-[var(--text-h)] pb-1 text-[var(--text-h)] font-semibold transition-transform hover:translate-x-0.5"
+              >
+                View Work &#8599;
+              </a>
+              <a
+                href="#contact"
+                className="border-b-2 border-transparent pb-1 text-[var(--text)] hover:border-[var(--text-h)] hover:text-[var(--text-h)] transition-colors"
+              >
+                Get In Touch
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
-};
+}
