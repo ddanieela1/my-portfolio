@@ -108,15 +108,12 @@ export default function Banner() {
           <ul className="font-mono text-sm md:text-base font-medium text-[var(--text-h)] space-y-1">
             <li>/ Frontend Development</li>
             <li>/ UI &amp; UX Design</li>
-            <li>/ Backend &amp; Cloud</li>
+            <li>/ Backend </li>
           </ul>
 
           <div>
             <p className="text-lg md:text-xl leading-relaxed text-[var(--text)] max-w-2xl">
-              I'm a software engineer who designs and builds fast, accessible
-              products — turning ideas into interfaces people actually enjoy
-              using, end to end, from React front ends to Node and cloud
-              back ends.
+                Hi, I'm Daniela — a Full Stack Engineer who enjoys turning ideas into things people can actually use.
             </p>
 
             <div className="flex flex-wrap gap-8 mt-8 font-mono text-sm uppercase tracking-wide">

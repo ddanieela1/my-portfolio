@@ -1,12 +1,12 @@
-import { useState } from 'react'
-import { Banner } from './components/Banner'
+import Banner from './components/Banner'
+import About from './components/About'
 import './App.css'
 
 function App() {
-
   return (
     <>
-     <Banner />  
+      <Banner />
+      <About />
     </>
   )
 }
