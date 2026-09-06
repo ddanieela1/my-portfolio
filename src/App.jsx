@@ -4,6 +4,7 @@ import Projects from './components/Projects'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Skills from './components/Skills'
+import Contact from './components/Contact'
 import './App.css'
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
       <About />
       <Projects />
       <Skills />
+      <Contact />
       <Footer />
     </>
   )
