@@ -1,10 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function MagneticButton({ href, children }) {
+const EMAIL = "vdaniela.gv@gmail.com";
+
+function MagneticButton({ onClick, children }) {
   const btnRef = useRef(null);
 
   useEffect(() => {
@@ -31,18 +33,77 @@ function MagneticButton({ href, children }) {
   }, []);
 
   return (
-    <a
+    <button
+      type="button"
       ref={btnRef}
-      href={href}
+      onClick={onClick}
       className="inline-block px-10 py-5 rounded-full bg-white text-black font-mono uppercase tracking-wide text-lg hover:bg-neutral-200 transition-colors"
     >
       {children}
-    </a>
+    </button>
+  );
+}
+
+function EmailPopover({ email, open, onClose }) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  useEffect(() => {
+    if (!open) setCopied(false);
+  }, [open]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+    }
+  };
+
+  return (
+    <div
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 transition-opacity duration-300 ${
+        open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+      }`}
+      onClick={onClose}
+      aria-hidden={!open}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Contact email"
+        onClick={(e) => e.stopPropagation()}
+        className={`w-full max-w-sm rounded-2xl bg-white px-8 py-10 text-center text-black transition-all duration-300 ${
+          open ? "opacity-100 scale-100" : "opacity-0 scale-95"
+        }`}
+      >
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-neutral-500 mb-4">
+          Email me at
+        </p>
+        <p className="font-mono text-lg font-semibold mb-8 break-all">{email}</p>
+
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="px-5 py-3 rounded-full bg-black text-white font-mono uppercase text-sm tracking-wide hover:bg-neutral-800 transition-colors"
+        >
+          {copied ? "Copied!" : "Copy Email"}
+        </button>
+      </div>
+    </div>
   );
 }
 
 export default function Contact() {
   const sectionRef = useRef(null);
+  const [popupOpen, setPopupOpen] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -81,11 +142,13 @@ export default function Contact() {
         </p>
 
         <div className="contact-reveal">
-          <MagneticButton href="mailto:hello@example.com">
+          <MagneticButton onClick={() => setPopupOpen(true)}>
             Say Hello
           </MagneticButton>
         </div>
       </div>
+
+      <EmailPopover email={EMAIL} open={popupOpen} onClose={() => setPopupOpen(false)} />
     </section>
   );
 }
