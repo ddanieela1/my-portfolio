@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import ThemeToggle from "./ThemeToggle";
 
 const LINKS = [
   { href: "#about", label: "ABOUT ME" },
@@ -73,41 +74,45 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <a
-          href="#contact"
-          className="
-            hidden
-            md:inline-flex
-            items-center
-            gap-2
-            font-mono
-            text-sm
-            font-semibold
-            tracking-wide
-            uppercase
-            text-[var(--text-h)]
-            border-b-2
-            border-[var(--text-h)]
-            pb-1
-            transition-transform
-            hover:translate-x-0.5
-            hover:-translate-y-0.5
-          "
-        >
-          Contact Me
-          <span aria-hidden="true">&#8599;</span>
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            href="#contact"
+            className="
+              hidden
+              md:inline-flex
+              items-center
+              gap-2
+              font-mono
+              text-sm
+              font-semibold
+              tracking-wide
+              uppercase
+              text-[var(--text-h)]
+              border-b-2
+              border-[var(--text-h)]
+              pb-1
+              transition-transform
+              hover:translate-x-0.5
+              hover:-translate-y-0.5
+            "
+          >
+            Contact Me
+            <span aria-hidden="true">&#8599;</span>
+          </a>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          className="md:hidden flex flex-col gap-1.5 p-2"
-        >
-          <span className={`block h-0.5 w-6 bg-[var(--text-h)] transition-transform ${open ? "translate-y-2 rotate-45" : ""}`} />
-          <span className={`block h-0.5 w-6 bg-[var(--text-h)] transition-opacity ${open ? "opacity-0" : ""}`} />
-          <span className={`block h-0.5 w-6 bg-[var(--text-h)] transition-transform ${open ? "-translate-y-2 -rotate-45" : ""}`} />
-        </button>
+          <ThemeToggle />
+
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="md:hidden flex flex-col gap-1.5 p-2"
+          >
+            <span className={`block h-0.5 w-6 bg-[var(--text-h)] transition-transform ${open ? "translate-y-2 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-6 bg-[var(--text-h)] transition-opacity ${open ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-6 bg-[var(--text-h)] transition-transform ${open ? "-translate-y-2 -rotate-45" : ""}`} />
+          </button>
+        </div>
       </nav>
 
       {open && (
